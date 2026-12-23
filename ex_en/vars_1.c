@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+int main(void) {
+    int age = 20;             // a whole number
+    double price = 99.5;      // a decimal number
+    char grade = 'A';         // one character (in single quotes)
+
+    printf("Age: %d\n", age);
+    printf("Price: %.2f\n", price);
+    printf("Grade: %c\n", grade);
+    printf("In one line: %d, %.1f, %c\n", age, price, grade);
+    return 0;
+}

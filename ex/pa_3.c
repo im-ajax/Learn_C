@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+size_t myStrlen(const char *s) {
+    const char *p = s;
+    while (*p) p++;                   // \0 পর্যন্ত এগোও
+    return p - s;                     // শেষ − শুরু
+}
+
+void myStrcpy(char *dst, const char *src) {
+    while ((*dst++ = *src++))         // কপি করে এগোয়, \0 কপি হলে থামে
+        ;
+}
+
+int main(void) {
+    char buf[32];
+    myStrcpy(buf, "pointers!");
+    printf("%s has %zu chars\n", buf, myStrlen(buf));
+    return 0;
+}

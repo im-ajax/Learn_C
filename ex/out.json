@@ -1,0 +1,583 @@
+{
+"args_1.c": {
+"a": "hello 42 x",
+"o": "argc = 4\nargv[0] = ./main\nargv[1] = hello\nargv[2] = 42\nargv[3] = x\n"
+},
+"args_2.c": {
+"a": "10 20 x7 30",
+"o": "skipping \"x7\": not a number\nsum = 60\n"
+},
+"args_3.c": {
+"a": "-n 2 -u hello world",
+"o": "HELLO WORLD\nHELLO WORLD\n"
+},
+"args_sol.c": {
+"o": "Hello, Rahim!\nHello, Rahim!\nHello, Rahim!\nusage: greet [-n N] NAME\nexit codes: 0 1\n"
+},
+"arr_1.c": {
+"o": "first = 78, last = 70\nmarks[0] = 78\nmarks[1] = 91\nmarks[2] = 66\nmarks[3] = 85\nmarks[4] = 70\nzeros[5] = 0, marks has 5 elements\n"
+},
+"arr_2.c": {
+"i": "6\n12 -4 30 7 30 9\n",
+"o": "sum = 84, average = 14.00\nmax = 30, min = -4\n"
+},
+"arr_3.c": {
+"o": "after pass 1: 10 14 29 13 5 37\nafter pass 2: 10 14 13 5 29 37\nafter pass 3: 10 13 5 14 29 37\nafter pass 4: 10 5 13 14 29 37\nafter pass 5: 5 10 13 14 29 37\n"
+},
+"arr_4.c": {
+"i": "37\n",
+"o": "check a[5] = 23\ncheck a[8] = 56\ncheck a[6] = 37\nfound 37 at index 6 in 3 steps\n"
+},
+"arr_5.c": {
+"o": "2 4 6 8 \nsum = 20\n"
+},
+"arr_bug.c": {
+"o": "before = 111, after = 222\n*** stack smashing detected ***: terminated\nAborted (core dumped)\n",
+"w": "main.c: In function 'main':\nmain.c:5:9: warning: variable 'a' set but not used [-Wunused-but-set-variable]\n    5 |     int a[3] = {1, 2, 3};\n      |         ^\n"
+},
+"arr_sol.c": {
+"i": "7\n4 9 2 9 6 1 8\n9\n",
+"o": "8 1 6 9 2 9 4 \neven: 4\nfirst index of 9: 1\n"
+},
+"bit_1.c": {
+"o": "x        = 00101001  (41, hex 29)\nset 1    = 00101011\nclear 3  = 00100001\ntoggle 7 = 10101001\nbit 5 is 1, bit 4 is 0\nx << 2 = 164, x >> 2 = 10\n12 & 10 = 8, 12 | 10 = 14, 12 ^ 10 = 6\n"
+},
+"bit_2.c": {
+"o": "mask 0 = {}  (0 items)\nmask 1 = {apple}  (1 items)\nmask 2 = {mango}  (1 items)\nmask 3 = {apple, mango}  (2 items)\nmask 4 = {banana}  (1 items)\nmask 5 = {apple, banana}  (2 items)\nmask 6 = {mango, banana}  (2 items)\nmask 7 = {apple, mango, banana}  (3 items)\n"
+},
+"bit_3.c": {
+"o": "lone number: 9\n 1: 1 ones, power of two? yes, lowest 1 = 1\n 6: 2 ones, power of two? no, lowest 1 = 2\n 8: 1 ones, power of two? yes, lowest 1 = 8\n12: 2 ones, power of two? no, lowest 1 = 4\n40: 2 ones, power of two? no, lowest 1 = 8\n64: 1 ones, power of two? yes, lowest 1 = 64\n"
+},
+"bit_sol.c": {
+"i": "on 0\non 3\nflip 7\nshow\noff 0\nshow\n",
+"o": "10001001  (3 on)\n10001000  (2 on)\n"
+},
+"bug_1.c": {
+"o": "perfect!\ntotal = 0\navg = 3.0, 1143587488\n",
+"w": "main.c: In function 'main':\nmain.c:5:9: warning: suggest parentheses around assignment used as truth value [-Wparentheses]\n    5 |     if (score = 100)                       // bug 1: not ==\n      |         ^~~~~\nmain.c:9:26: warning: format '%d' expects a matching 'int' argument [-Wformat=]\n    9 |     printf(\"avg = %.1f, %d\\n\", avg);       // bug 4: no argument for %d\n      |                         ~^\n      |                          |\n      |                          int\nmain.c:7:5: warning: 'total' is used uninitialized [-Wuninitialized]\n    7 |     printf(\"total = %d\\n\", total);         // bug 2: total has no value\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nmain.c:4:21: note: 'total' was declared here\n    4 |     int score = 40, total;\n      |                     ^~~~~\n",
+"wb": "main.c: In function 'main':\nmain.c:5:9: warning: suggest parentheses around assignment used as truth value [-Wparentheses]\n    5 |     if (score = 100)                       // বাগ ১: == নয়\n      |         ^~~~~\nmain.c:9:26: warning: format '%d' expects a matching 'int' argument [-Wformat=]\n    9 |     printf(\"avg = %.1f, %d\\n\", avg);       // বাগ ৪: %d-এর আর্গুমেন্ট নেই\n      |                         ~^\n      |                          |\n      |                          int\nmain.c:7:5: warning: 'total' is used uninitialized [-Wuninitialized]\n    7 |     printf(\"total = %d\\n\", total);         // বাগ ২: total-এ মান নেই\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nmain.c:4:21: note: 'total' was declared here\n    4 |     int score = 40, total;\n      |                     ^~~~~\n"
+},
+"bug_2.c": {
+"o": "  lo=0 hi=6 mid=3\n  lo=4 hi=6 mid=5\n23 is at index 5\n  lo=0 hi=6 mid=3\n  lo=0 hi=2 mid=1\n  lo=2 hi=2 mid=2\n7 is at index -1\n"
+},
+"bug_3.c": {
+"i": "4\n3 8 1 6\n",
+"o": "max = 8\navg = 4.00\n"
+},
+"bug_sol.c": {
+"i": "2\n1 2\n",
+"o": "i=0 x=1 sum=1\ni=1 x=2 sum=3\naverage = 1.50\n"
+},
+"cast_1.c": {
+"o": "i + d = 9.500000\ni / 2 = 3\ni / 2.0 = 3.500000\nk = 7\ncode = 65\n"
+},
+"cast_2.c": {
+"i": "7 8 8\n",
+"o": "sum = 23\n7.00 7.00 7.67 7.67\n"
+},
+"cast_3.c": {
+"o": "     x  (int)  round  floor   ceil\n   2.3      2      2      2      3\n   2.5      2      3      2      3\n   2.7      2      3      2      3\n  -2.3     -2     -2     -3     -2\n  -2.5     -2     -3     -3     -2\n  -2.7     -2     -3     -3     -2\n"
+},
+"cast_4.c": {
+"i": "m 7\n",
+"o": "upper: M\nposition: 13\ndigit value: 7\nnext letter: n\n"
+},
+"cast_sol.c": {
+"i": "78 85 91 66 80\n",
+"o": "Total: 400\nWrong average: 80\nAverage: 80.00\nPercentage: 80.00%\n"
+},
+"cheat_1.c": {
+"i": "3 Cody\n",
+"o": "positive\n1 4 9 \nmultiple of 3\na[0] = 42, word has 4 letters\nMina is 12\ndyn[n-1] = 20\ndone (1)\n"
+},
+"compile_link.c": {
+"err": 1,
+"o": "main.c: In function 'main':\nmain.c:4:5: warning: implicit declaration of function 'prinf'; did you mean 'printf'? [-Wimplicit-function-declaration]\n    4 |     prinf(\"Hello\\n\");   // misspelled: prinf, not printf\n      |     ^~~~~\n      |     printf\n/usr/bin/ld: main.o: in function `main':\nmain.c:(.text+0x18): undefined reference to `prinf'\ncollect2: error: ld returned 1 exit status\n",
+"ob": "main.c: In function 'main':\nmain.c:4:5: warning: implicit declaration of function 'prinf'; did you mean 'printf'? [-Wimplicit-function-declaration]\n    4 |     prinf(\"Hello\\n\");   // বানান ভুল: printf নয় prinf\n      |     ^~~~~\n      |     printf\n/usr/bin/ld: main.o: in function `main':\nmain.c:(.text+0x18): undefined reference to `prinf'\ncollect2: error: ld returned 1 exit status\n"
+},
+"compile_run.c": {
+"o": "Sharing 100 sweets...\nFloating point exception (core dumped)\n"
+},
+"consts_1.c": {
+"o": "Circle area: 28.27\nCody's Corner\nPrice 200.00 + VAT 30.00 = 230.00\n"
+},
+"consts_2.c": {
+"o": "BAD_SQUARE(2 + 3) = 11\nSQUARE(2 + 3)     = 25\nMAX(7, 12)        = 12\n"
+},
+"consts_3.c": {
+"err": 1,
+"o": "main.c: In function 'main':\nmain.c:5:8: error: assignment of read-only variable 'PI'\n    5 |     PI = 3.0;                  // a const cannot be changed\n      |        ^\n",
+"ob": "main.c: In function 'main':\nmain.c:5:8: error: assignment of read-only variable 'PI'\n    5 |     PI = 3.0;                  // const বদলানো যায় না\n      |        ^\n"
+},
+"consts_4.c": {
+"o": "WED = 3\ndays until SAT = 3\nHIGH = 30, MEDIUM + LOW = 30\n"
+},
+"consts_sol.c": {
+"o": "Seconds in a week: 604800\nMEDIUM + LARGE = 8\n"
+},
+"dm_1.c": {
+"i": "5\n3 9 4 7 1\n",
+"o": "1 7 4 9 3 \n"
+},
+"dm_2.c": {
+"i": "5 8 13 21 34 55 89 144 233 377\n",
+"o": "grew to 4\ngrew to 8\ngrew to 16\n10 numbers, sum 979\n"
+},
+"dm_3.c": {
+"o": "Cody the Robot (15 bytes)\n  0\n 10 11\n 20 21 22\n 30 31 32 33\n"
+},
+"dm_bug.c": {
+"o": "freed once\nfree(): double free detected in tcache 2\nAborted (core dumped)\n",
+"w": "main.c: In function 'main':\nmain.c:9:5: warning: pointer 'p' used after 'free' [-Wuse-after-free]\n    9 |     free(p);                      // the same block twice!\n      |     ^~~~~~~\nmain.c:7:5: note: call to 'free' here\n    7 |     free(p);\n      |     ^~~~~~~\n",
+"wb": "main.c: In function 'main':\nmain.c:9:5: warning: pointer 'p' used after 'free' [-Wuse-after-free]\n    9 |     free(p);                      // একই ব্লক দুবার!\n      |     ^~~~~~~\nmain.c:7:5: note: call to 'free' here\n    7 |     free(p);\n      |     ^~~~~~~\n"
+},
+"dm_sol.c": {
+"i": "5\n",
+"o": "1 4 9 16 25 \n1 4 9 16 25 36 49 64 81 100 \n"
+},
+"file_1.c": {
+"o": "[1] Cody learns C\n[2] line 1: 1 squared is 1\n[3] line 2: 2 squared is 4\n[4] line 3: 3 squared is 9\n4 lines read\n"
+},
+"file_2.c": {
+"i": "The quick brown fox\njumps over\n  the lazy dog.\n",
+"o": "3 lines, 9 words, 47 chars\n"
+},
+"file_3.c": {
+"o": "3 records, 1 bad lines\ntop: Ayesha (92), average 85.00\n"
+},
+"file_4.c": {
+"o": "file size: 64 bytes (16 per record)\nrecord 2: id 103, score 66.25\n"
+},
+"file_sol.c": {
+"i": "Learned about fopen today\nFiles keep data after the program ends\n",
+"o": "1. Learned about fopen today\n2. Files keep data after the program ends\n(2 lines)\n"
+},
+"fp_1.c": {
+"o": "op(3, 4) = 7\nop(3, 4) = 12\n"
+},
+"fp_2.c": {
+"i": "3\n12 + 5\n12 * 5\n12 % 5\n",
+"o": "12 + 5 = 17\n12 * 5 = 60\n12 % 5 = 2\n"
+},
+"fp_3.c": {
+"o": "1 4 9 16 25 \neven: 2, big: 2\n"
+},
+"fp_4.c": {
+"o": "-2147483648 -7 0 13 42 2147483647 \n2147483647 42 13 0 -7 -2147483648 \napple banana kiwi mango \n"
+},
+"fp_sol.c": {
+"o": "integral of x^2 on [0,1] = 0.333333\nintegral of sin on [0,1] = 0.459698\n"
+},
+"func_1.c": {
+"o": "square(7) = 49\nsquare(a + 1) = 25\nmax(12, 30) = 30\nmax of three = 8\n"
+},
+"func_2.c": {
+"o": "====================\nAverage: 82.00\n--------------------\n"
+},
+"func_3.c": {
+"o": "inside swap: a = 2, b = 1\nin main:     x = 1, y = 2\n"
+},
+"func_4.c": {
+"i": "84 36\n",
+"o": "gcd = 12, lcm = 252\nprimes below 30: 2 3 5 7 11 13 17 19 23 29\n"
+},
+"func_sol.c": {
+"i": "1203\n",
+"o": "even? 0\n6! = 720\ndigits: 4\n"
+},
+"hello_1.c": {
+"o": "Hello, World!\nI am learning C.\n"
+},
+"hello_2.c": {
+"o": "Line 1\nLine 2\nName:\tRahim\nShe said \"Hi!\"\nPath: C:\\Users\\me\nProgress: 75%\nNo newline here... so this continues the same line.\n"
+},
+"hello_3.c": {
+"o": "Comments are not printed.\n"
+},
+"hello_4.c": {
+"o": "Area = 12.57\n"
+},
+"hello_err.c": {
+"err": 1,
+"o": "main.c: In function 'main':\nmain.c:4:30: error: expected ';' before 'return'\n    4 |     printf(\"Hello, World!\\n\")\n      |                              ^\n      |                              ;\n    5 |     return 0;\n      |     ~~~~~~\n"
+},
+"hello_sol.c": {
+"o": "Ayesha\nChattogram\nI love C!\nLanguage:\tC\n"
+},
+"if_1.c": {
+"i": "7\n",
+"o": "7 is odd\n"
+},
+"if_2.c": {
+"i": "73\n",
+"o": "A\n"
+},
+"if_3.c": {
+"i": "5 5 8\n",
+"o": "Isosceles\n"
+},
+"if_bug.c": {
+"i": "-5\n",
+"o": "positive?\nx is now 10\n",
+"w": "main.c: In function 'main':\nmain.c:6:15: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]\n    6 |     if (x > 0);                       // stray ; : the if ends here!\n      |               ^\nmain.c:6:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]\n    6 |     if (x > 0);                       // stray ; : the if ends here!\n      |     ^~\nmain.c:7:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'\n    7 |         printf(\"positive?\\n\");        // always runs\n      |         ^~~~~~\nmain.c:8:9: warning: suggest parentheses around assignment used as truth value [-Wparentheses]\n    8 |     if (x = 10)                       // bug: should be ==\n      |         ^\n",
+"wb": "main.c: In function 'main':\nmain.c:6:15: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]\n    6 |     if (x > 0);                       // ভুল ; : if এখানেই শেষ!\n      |               ^\nmain.c:6:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]\n    6 |     if (x > 0);                       // ভুল ; : if এখানেই শেষ!\n      |     ^~\nmain.c:7:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'\n    7 |         printf(\"positive?\\n\");        // সবসময় চলে\n      |         ^~~~~~\nmain.c:8:9: warning: suggest parentheses around assignment used as truth value [-Wparentheses]\n    8 |     if (x = 10)                       // ভুল: == হওয়ার কথা\n      |         ^\n"
+},
+"if_sol.c": {
+"i": "2024 31\n",
+"o": "2024 is a leap year\nWarm\n"
+},
+"incdec_1.c": {
+"o": "after x++: 6\nafter ++x: 7\nafter x--: 6\nafter --x: 5\n"
+},
+"incdec_2.c": {
+"o": "y = x++ : y = 5, x = 6\nz = ++x : z = 7, x = 7\nw = 10 * x-- : w = 70, x = 6\n"
+},
+"incdec_3.c": {
+"i": "3 8 1 9 4\n",
+"o": "2 numbers are greater than 5\n"
+},
+"incdec_sol.c": {
+"o": "a = 10, x = 11\nb = 11, x = 10\nc = 11, x = 11\nd = 10, x = 10\n"
+},
+"incdec_ub.c": {
+"o": "i = 2\n",
+"w": "main.c: In function 'main':\nmain.c:5:7: warning: operation on 'i' may be undefined [-Wsequence-point]\n    5 |     i = i++ + 1;              // i is modified twice\n      |     ~~^~~~~~~~~\n",
+"wb": "main.c: In function 'main':\nmain.c:5:7: warning: operation on 'i' may be undefined [-Wsequence-point]\n    5 |     i = i++ + 1;              // undefined behavior: i দুবার বদলায়\n      |     ~~^~~~~~~~~\n"
+},
+"io_1.c": {
+"o": "[42]\n[    42]\n[42    ]\n[000042]\n[3.142]\n[    3.14]\nItem         Qty     Price\nPen            3     15.50\nNotebook      12    120.00\n"
+},
+"io_2.c": {
+"i": "7 5\n2.5\n",
+"o": "a + b = 12\na * rate = 17.50\n"
+},
+"io_3.c": {
+"i": "25\nY\nRahim Uddin\n",
+"o": "age=25 ans=Y name=Rahim\n"
+},
+"io_4.c": {
+"i": "Rahim Uddin Ahmed\n",
+"o": "Hello, Rahim Uddin Ahmed! (17 letters)\n"
+},
+"io_5.c": {
+"i": "10 20 x 30\n",
+"o": "scanf read 2 values: a=10 b=20 c=0\n"
+},
+"io_err.c": {
+"i": "21\n",
+"o": "Segmentation fault (core dumped)\n",
+"w": "main.c: In function 'main':\nmain.c:5:13: warning: format '%d' expects argument of type 'int *', but argument 2 has type 'int' [-Wformat=]\n    5 |     scanf(\"%d\", n);           // bug: no &!\n      |            ~^   ~\n      |             |   |\n      |             |   int\n      |             int *\nmain.c:5:5: warning: 'n' is used uninitialized [-Wuninitialized]\n    5 |     scanf(\"%d\", n);           // bug: no &!\n      |     ^~~~~~~~~~~~~~\nmain.c:4:9: note: 'n' was declared here\n    4 |     int n;\n      |         ^\n",
+"wb": "main.c: In function 'main':\nmain.c:5:13: warning: format '%d' expects argument of type 'int *', but argument 2 has type 'int' [-Wformat=]\n    5 |     scanf(\"%d\", n);           // ভুল: & নেই!\n      |            ~^   ~\n      |             |   |\n      |             |   int\n      |             int *\nmain.c:5:5: warning: 'n' is used uninitialized [-Wuninitialized]\n    5 |     scanf(\"%d\", n);           // ভুল: & নেই!\n      |     ^~~~~~~~~~~~~~\nmain.c:4:9: note: 'n' was declared here\n    4 |     int n;\n      |         ^\n"
+},
+"io_sol.c": {
+"i": "Notebook 45.5 3\n",
+"o": "Item             Price   Qty       Total\nNotebook         45.50     3      136.50\n"
+},
+"jump_1.c": {
+"o": "   1   2   3   4   5\n   2   4   6   8  10\n   3   6   9  12  15\n   4   8  12  16  20\n   5  10  15  20  25\n"
+},
+"jump_2.c": {
+"i": "4\n",
+"o": "*\n**\n***\n****\n\n   *\n  ***\n *****\n*******\n\n1 \n1 2 \n1 2 3 \n1 2 3 4 \n"
+},
+"jump_3.c": {
+"i": "91\n",
+"o": "91 = 7 x 13\n1 2 4 5 7 8 10 \n"
+},
+"jump_4.c": {
+"i": "50\n",
+"o": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 \n"
+},
+"jump_5.c": {
+"i": "24\n",
+"o": "found: 3 x 8 = 24\nend\n"
+},
+"jump_sol.c": {
+"i": "4\n",
+"o": "1 \n1 2 \n1 2 3 \n1 2 3 4 \n****\n***\n**\n*\n"
+},
+"lib_1.c": {
+"o": "distance = 5.00\nhypot    = 5.00\nfloor(-2.5) = -3, ceil(-2.5) = -2, round(-2.5) = -3\nfabs(-3.75) = 3.75, log10(1000) = 3\npi = 3.141593, sin(pi/6) = 0.500\n0.1 + 0.2 == 0.3? no; close enough? yes\n10^18 = 1000000000000000000\n"
+},
+"lib_2.c": {
+"o": "-7 3 19 19 42 88 \n19 found at index 3\n1. Ayesha  92\n2. Nila    85\n3. Karim   78\n4. Rahim   78\n"
+},
+"lib_3.c": {
+"o": "seed 42: 1 1 6 4 5 5 2 1 \nagain:   1 1 6 4 5 5 2 1 \n60000 rolls: 1:~10000 2:~10000 3:~10000 4:~10000 5:~10000 6:~10000\nRAND_MAX = 2147483647\n"
+},
+"lib_4.c": {
+"o": "same result: yes\ninsertion sort is slower than qsort\n(insertion 0.104 s, qsort 0.002 s)\nseconds since 1970: more than 1700000000\nthis year is after 2023: yes\n"
+},
+"lib_sol.c": {
+"i": "7 14 21 28 35 42\n",
+"o": "draw: 17 18 26 27 29 37\nyou matched 0\n"
+},
+"loop_1.c": {
+"o": "1 2 3 4 5 \n1 + 2 + ... + 100 = 5050\n10 8 6 4 2 0 \n"
+},
+"loop_2.c": {
+"i": "90210\n",
+"o": "digits = 5, digit sum = 12, reversed = 1209\n"
+},
+"loop_3.c": {
+"i": "-5\n150\n42\n",
+"o": "Enter an age (0-120): Invalid, try again.\nEnter an age (0-120): Invalid, try again.\nEnter an age (0-120): OK, age = 42\n"
+},
+"loop_4.c": {
+"i": "12 7 30 5 16\n",
+"o": "5 numbers, average 14.00\n"
+},
+"loop_bug.c": {
+"o": "i = 5\n",
+"w": "main.c: In function 'main':\nmain.c:5:5: warning: this 'for' clause does not guard... [-Wmisleading-indentation]\n    5 |     for (i = 0; i < 5; i++);   // the ; makes the body empty\n      |     ^~~\nmain.c:6:5: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'\n    6 |     {\n      |     ^\n",
+"wb": "main.c: In function 'main':\nmain.c:5:5: warning: this 'for' clause does not guard... [-Wmisleading-indentation]\n    5 |     for (i = 0; i < 5; i++);   // ; বডি খালি করে দেয়\n      |     ^~~\nmain.c:6:5: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'\n    6 |     {\n      |     ^\n"
+},
+"loop_sol.c": {
+"i": "15\n",
+"o": "64\n1307674368000\n51\n"
+},
+"m2d_1.c": {
+"o": "   1   2   3   4  | 10\n   5   6   7   8  | 26\n   9  10  11  12  | 42\n----------------\n  15  18  21  24\n"
+},
+"m2d_2.c": {
+"o": "2 9 4 \n7 5 3 \n6 1 8 \ndiagonals: 15 and 15\n"
+},
+"m2d_3.c": {
+"o": "58 64\n139 154\n"
+},
+"m2d_4.c": {
+"i": "4 5\n.#...\n..#..\n###..\n.....\n",
+"o": "11210\n35320\n13220\n23210\n"
+},
+"m2d_sol.c": {
+"i": "1 2 3\n2 9 4\n3 4 5\n",
+"o": "symmetric: yes\nlargest 9 at row 1, column 1\n"
+},
+"ops_1.c": {
+"o": "17 + 5 = 22\n17 - 5 = 12\n17 * 5 = 85\n17 / 5 = 3\n17 % 5 = 2\nlast digit of 4721 = 1\nwithout it        = 472\n4721 is even? 0\n"
+},
+"ops_2.c": {
+"i": "2024\n",
+"o": "2024: div4=1 div100=0 div400=0 -> leap=1\n5 > 3 is 1, 5 == 3 is 0, 5 != 3 is 1\n"
+},
+"ops_3.c": {
+"o": "x += 5  -> 15\nx -= 3  -> 12\nx *= 2  -> 24\nx /= 4  -> 6\nx %= 4  -> 2\na = 7, b = 7\n"
+},
+"ops_4.c": {
+"i": "12 47\n",
+"o": "max = 47, min = 12\n12 is even\n47 is odd\n"
+},
+"ops_sol.c": {
+"i": "472\n",
+"o": "274\nno\n"
+},
+"pa_1.c": {
+"o": "int:    +1 moves 4 bytes, value 20\ndouble: +1 moves 8 bytes, value 2.5\nchar:   +1 moves 1 bytes, value y\nend - pi = 2 elements\n"
+},
+"pa_2.c": {
+"o": "2 4 6 8 10 \n2 4 6 8 10 \n2 4 6 8 10 \n2 4 6 8 10 \n"
+},
+"pa_3.c": {
+"o": "pointers! has 9 chars\n"
+},
+"pa_4.c": {
+"o": "kept 4: 4 7 0 5\n"
+},
+"pa_sol.c": {
+"o": "sum = 23\n9 5 1 4 1 3 \n's' appears 4 times\n"
+},
+"pp_1.c": {
+"o": "m = 20, but nextValue was called 2 times\na = 2, b = 1\n"
+},
+"pp_2.c": {
+"o": "a + b = 10\na * b - 1 = 20\na % b = 1\nitem5 = 5\nthis is line 13 in function main\nC standard version: 201710\n"
+},
+"pp_3.c": {
+"o": "sum = 15\n"
+},
+"pp_sol.c": {
+"o": "ABS(t) = 17\nCLAMP(score, 0, 100) = 100\nCLAMP(-5, 0, 100) = 0\n"
+},
+"proj_1.c": {
+"i": "add 1 Rahim 78 65 90\nadd 2 Ayesha 92 88 95\nadd 3 Karim 55 38 70\nadd 2 Nila 80 80 80\nlist\nupdate 3 2 61\nfind ka\nrank\nsave\nremove 1\nload\nlist\nquit\n",
+"o": "> add\nadded Rahim\n> add\nadded Ayesha\n> add\nadded Karim\n> add\nid 2 already exists\n> list\n id  name      m1  m2  m3  total\n  1  Rahim     78  65  90  = 233\n  2  Ayesha    92  88  95  = 275\n  3  Karim     55  38  70  = 163\n(3 students)\n> update\nupdated Karim\n> find\n  3  Karim     55  61  70  = 186\n> rank\n#1 Ayesha   275 \n#2 Rahim    233 \n#3 Karim    186 \n> save\nsaved 3 students\n> remove\nremoved Rahim\n> load\nloaded 3 students\n> list\n id  name      m1  m2  m3  total\n  1  Rahim     78  65  90  = 233\n  2  Ayesha    92  88  95  = 275\n  3  Karim     55  61  70  = 186\n(3 students)\n> quit\nbye\n"
+},
+"proj_2.c": {
+"o": "round 1 (secret hidden):\n  try 1: 50 -> too small\n  try 2: 75 -> too small\n  try 3: 88 -> too big\n  try 4: 81 -> too big\n  try 5: 78 -> correct!\nfound in 5 tries (never more than 7 for 1..100: 2^7 = 128)\nround 2 (secret hidden):\n  try 1: 50 -> too small\n  try 2: 75 -> too small\n  try 3: 88 -> too small\n  try 4: 94 -> too small\n  try 5: 97 -> too small\n  try 6: 99 -> too small\n  try 7: 100 -> correct!\nfound in 7 tries (never more than 7 for 1..100: 2^7 = 128)\n"
+},
+"proj_sol.c": {
+"i": "4\nRahim 78 65 90\nAyesha 92 88 95\nKarim 55 38 70\nNila 80 80 80\n2\n",
+"o": "subject 1: avg 76.2, high 92, low 55, failed 0\nsubject 2: avg 67.8, high 88, low 38, failed 1\nsubject 3: avg 83.8, high 95, low 70, failed 0\ntop 1: Ayesha\ntop 2: Nila\n"
+},
+"ptr_1.c": {
+"o": "x  = 42\n*p = 42\np == &x ? 1\nsizeof p = 8 bytes\nafter *p = 100, x = 100\ny = 8, x = 100\n"
+},
+"ptr_2.c": {
+"o": "x = 8, y = 3\n"
+},
+"ptr_3.c": {
+"i": "47 5\n",
+"o": "47 = 5 x 9 + 2\n"
+},
+"ptr_4.c": {
+"o": "x = 20\nRahim starts with R\nKarim starts with K\nAyesha starts with A\n"
+},
+"ptr_bug.c": {
+"o": "p holds 0x7fffe0361558 (garbage!)\nnow writing through NULL...\nSegmentation fault (core dumped)\n",
+"w": "main.c: In function 'main':\nmain.c:6:5: warning: 'p' is used uninitialized [-Wuninitialized]\n    6 |     printf(\"p holds %p (garbage!)\\n\", (void *)p);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nmain.c:4:10: note: 'p' was declared here\n    4 |     int *p;                       // a garbage address: using *p is undefined behavior\n      |          ^\n",
+"wb": "main.c: In function 'main':\nmain.c:6:5: warning: 'p' is used uninitialized [-Wuninitialized]\n    6 |     printf(\"p holds %p (garbage!)\\n\", (void *)p);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nmain.c:4:10: note: 'p' was declared here\n    4 |     int *p;                       // আবর্জনা ঠিকানা: *p ব্যবহার undefined behavior\n      |          ^\n"
+},
+"ptr_sol.c": {
+"i": "9 2 5\n",
+"o": "2 5 9\n"
+},
+"rec_1.c": {
+"o": "0! = 1\n1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120\n20! = 2432902008176640000\ndigitSum(98765) = 35\n"
+},
+"rec_2.c": {
+"o": "fib(10) = 55 using 177 calls\nfib(20) = 6765 using 21891 calls\nfib(30) = 832040 using 2692537 calls\nfibFast(90) = 2880067194370816120\n"
+},
+"rec_3.c": {
+"o": "2^10 = 1024\n3^20 = 3486784401\n13 in binary: 1101\n"
+},
+"rec_4.c": {
+"o": "Move disk 1 from A to C\nMove disk 2 from A to B\nMove disk 1 from C to B\nMove disk 3 from A to C\nMove disk 1 from B to A\nMove disk 2 from B to C\nMove disk 1 from A to C\nTotal moves: 7\n"
+},
+"rec_sol.c": {
+"o": "sumTo(10) = 55\n5 4 3 2 1 Go!\ngcd(84, 36) = 12\n"
+},
+"scope_1.c": {
+"o": "outer x = 10\ninner x = 99, y = 5\nouter x again = 10\nloop: i = 0, t = 0\nloop: i = 1, t = 10\n"
+},
+"scope_2.c": {
+"o": "Not enough money for 1000\nBalance: 450\n"
+},
+"scope_3.c": {
+"o": "visit: static count = 1, normal = 1\nvisit: static count = 2, normal = 1\nvisit: static count = 3, normal = 1\nIDs: 3 2 1\n"
+},
+"scope_sol.c": {
+"o": "ticket 101 (served so far: 0)\nticket 102 (served so far: 1)\nticket 103 (served so far: 2)\nticket 104 (served so far: 3)\nticket 105 (served so far: 4)\n"
+},
+"sf_1.c": {
+"o": "Cody the Robot (14 chars)\nCody is 3 years old\nBanglad\n",
+"w": "main.c: In function 'main':\nmain.c:16:36: warning: '%s' directive output truncated writing 10 bytes into a region of size 8 [-Wformat-truncation=]\n   16 |     snprintf(small, sizeof small, \"%s\", \"Bangladesh\");   // safe: 7 chars + \\0\n      |                                    ^~   ~~~~~~~~~~~~\nmain.c:16:5: note: 'snprintf' output 11 bytes into a destination of size 8\n   16 |     snprintf(small, sizeof small, \"%s\", \"Bangladesh\");   // safe: 7 chars + \\0\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+"wb": "main.c: In function 'main':\nmain.c:16:36: warning: '%s' directive output truncated writing 10 bytes into a region of size 8 [-Wformat-truncation=]\n   16 |     snprintf(small, sizeof small, \"%s\", \"Bangladesh\");   // নিরাপদ: ৭ অক্ষর + \\0\n      |                                    ^~   ~~~~~~~~~~~~\nmain.c:16:5: note: 'snprintf' output 11 bytes into a destination of size 8\n   16 |     snprintf(small, sizeof small, \"%s\", \"Bangladesh\");   // নিরাপদ: ৭ অক্ষর + \\0\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+},
+"sf_2.c": {
+"o": "1 0 1\nBanana\napple\napple\ncherry\nmango\n"
+},
+"sf_3.c": {
+"o": "first 'n' at index 2\n\"band\" starts at 7: bandana\n\"an\" occurs 4 times\n"
+},
+"sf_4.c": {
+"i": "12, 7,30 , 5,  -4\n",
+"o": "5 numbers, sum = 50\n"
+},
+"sf_sol.c": {
+"i": "Ayesha Rahman\n",
+"o": "Rahman, Ayesha (14)\n'a' appears 3 times\n"
+},
+"st_1.c": {
+"o": "Rahim (roll 7): 3.75\nAyesha (roll 12): 3.90\na.roll = 7, c.roll = 99\nsizeof(struct Student) = 48\n"
+},
+"st_2.c": {
+"i": "4\nRahim 78\nAyesha 92\nKarim 85\nNila 92\n",
+"o": "Topper: Ayesha with 92\nAverage: 86.75\n"
+},
+"st_3.c": {
+"o": "after moveByValue:   (1, 2)\nafter moveByPointer: (11, 2)\nmiddle of (11,2) and (5,8) = (8, 5)\n"
+},
+"st_4.c": {
+"o": "Rahim  12/08/2001\nKarim  01/01/2004\nNila   05/03/2004\n"
+},
+"st_sol.c": {
+"i": "Matilda Dahl 1988 350\nHamlet Shakespeare 1603 220\nGitanjali Tagore 1910 180\n",
+"o": "Oldest: Hamlet by Shakespeare (1603)\nTotal: 750.00\nMatilda now 315.00\nHamlet now 198.00\nGitanjali now 162.00\n"
+},
+"str_1.c": {
+"o": "Hello has 6 bytes\ns[0] = 'H' (72)\ns[1] = 'e' (101)\ns[2] = 'l' (108)\ns[3] = 'l' (108)\ns[4] = 'o' (111)\ns[5] = '0' (0)\nJello\nJe\n"
+},
+"str_2.c": {
+"i": "Rahim\nI love programming in C\n",
+"o": "word: [Rahim]\nline: [I love programming in C]\n"
+},
+"str_3.c": {
+"i": "racecar\n",
+"o": "length = 7\nracecar is a palindrome\nreversed: racecar\n"
+},
+"str_4.c": {
+"i": "  the quick   brown fox\n",
+"o": "words = 4\n  The Quick   Brown Fox\n"
+},
+"str_sol.c": {
+"i": "Hello World 2025!\n",
+"o": "letters 10, digits 4, spaces 2, others 1\nHELLO WORLD 2025!\n"
+},
+"switch_1.c": {
+"i": "3\n",
+"o": "Tuesday\n"
+},
+"switch_2.c": {
+"i": "E\n",
+"o": "E is a vowel\n"
+},
+"switch_3.c": {
+"i": "15 / 4\n",
+"o": "3 (remainder 3)\n"
+},
+"switch_sol.c": {
+"i": "7\n",
+"o": "Monsoon\n"
+},
+"ttt_sol.c": {
+"i": "5 1 9 3 2 7 8\n",
+"o": "X plays 5\n   |   |  \n---+---+---\n   | X |  \n---+---+---\n   |   |  \nO plays 1\n O |   |  \n---+---+---\n   | X |  \n---+---+---\n   |   |  \nX plays 9\n O |   |  \n---+---+---\n   | X |  \n---+---+---\n   |   | X\nO plays 3\n O |   | O\n---+---+---\n   | X |  \n---+---+---\n   |   | X\nX plays 2\n O | X | O\n---+---+---\n   | X |  \n---+---+---\n   |   | X\nO plays 7\n O | X | O\n---+---+---\n   | X |  \n---+---+---\n O |   | X\nX plays 8\n O | X | O\n---+---+---\n   | X |  \n---+---+---\n O | X | X\nX wins!\n"
+},
+"types_1.c": {
+"o": "char      : 1 byte\nshort     : 2 bytes\nint       : 4 bytes\nlong      : 8 bytes\nlong long : 8 bytes\nfloat     : 4 bytes\ndouble    : 8 bytes\nint[10]   : 40 bytes\n"
+},
+"types_2.c": {
+"o": "INT_MAX   = 2147483647\nLLONG_MAX = 9223372036854775807\nint       : -1794967296\ntoo late  : -1794967296\nlong long : 2500000000\n0u - 1    = 4294967295\n"
+},
+"types_3.c": {
+"o": "float : 0.33333334326744079590\ndouble: 0.33333333333333331483\n0.1 + 0.2 = 0.30000000000000004\nequal to 0.3? 0\n%f  : 1234.567800\n%.1f: 1234.6\n%e  : 1.234568e+03\n"
+},
+"types_4.c": {
+"o": "A has code 65\nnext: B\nlowercase: a\n'7' as a number: 7\n"
+},
+"types_sol.c": {
+"o": "INT_MAX = 2147483647\nINT_MAX + 1 = 2147483648\nfloat : 0.333333343267441\ndouble: 0.333333333333333\n"
+},
+"un_1.c": {
+"o": "step 0: RED\nstep 1: GREEN\nstep 2: YELLOW\nstep 3: RED\nstep 4: GREEN\n"
+},
+"un_2.c": {
+"o": "big = 18446744073709551615\ndistance = 5.0\n"
+},
+"un_3.c": {
+"o": "sizeof(union Num) = 4\n1.0f as bits: 0x3F800000\nbytes in memory: 44 33 22 11\n"
+},
+"un_4.c": {
+"o": "shape 0 area = 3.14\nshape 1 area = 6.00\nshape 2 area = 10.00\nsizeof(Shape) = 24\n"
+},
+"un_5.c": {
+"o": "perm = 5, can write? no\nperm = 6: rw-\nbit-fields: r=1 w=0 x=1, sizeof = 4\n"
+},
+"un_sol.c": {
+"o": "Cash: 250.50\nCard ending in 0042\nMobile: 01700000000\n"
+},
+"vars_1.c": {
+"o": "Age: 20\nPrice: 99.50\nGrade: A\nIn one line: 20, 99.5, A\n"
+},
+"vars_2.c": {
+"o": "total = 35\ndoubled = 70\nafter swap: a = 25, b = 10\n"
+},
+"vars_3.c": {
+"o": "sum = 32774\n",
+"w": "main.c: In function 'main':\nmain.c:5:9: warning: 'sum' is used uninitialized [-Wuninitialized]\n    5 |     sum = sum + 10;           // garbage + 10 = garbage\n      |     ~~~~^~~~~~~~~~\nmain.c:4:9: note: 'sum' was declared here\n    4 |     int sum;                  // bug: never given a value!\n      |         ^~~\n",
+"wb": "main.c: In function 'main':\nmain.c:5:9: warning: 'sum' is used uninitialized [-Wuninitialized]\n    5 |     sum = sum + 10;           // আবর্জনা + 10 = আবর্জনা\n      |     ~~~~^~~~~~~~~~\nmain.c:4:9: note: 'sum' was declared here\n    4 |     int sum;                  // ভুল: মান দেওয়া হয়নি!\n      |         ^~~\n"
+},
+"vars_sol.c": {
+"o": "Age: 19\nHeight: 1.68 m\nInitial: R\nNext year: 20\n"
+}
+}
