@@ -1,5 +1,7 @@
 # সি শিখি · Learn C
 
+This Project is dedicated to my Friend, My Sister, Ramisa. Maybe without her I wouldnt have got the idea!
+
 A complete, bilingual (বাংলা + English) C programming course that runs in the browser: from installing gcc to pointers, structures, files and the preprocessor.
 
 ![Home](docs/screenshots/home-bn.png)
